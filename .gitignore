@@ -5,8 +5,5 @@ xmas_menu
 __pycache__/
 .venv/
 
-# radio captures
-*.cu8
-
 # macOS
 .DS_Store
