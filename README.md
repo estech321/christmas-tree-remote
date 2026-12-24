@@ -1,4 +1,5 @@
-# Christmas tree remote
+
+# Christmas Tree Remote - Sync Your Tree to Music
 
 Control 433 MHz Christmas tree lights from a Raspberry Pi, with no transmitter
 module, and make them react to music playing on a Mac.
@@ -9,7 +10,7 @@ module, and make them react to music playing on a Mac.
 | --- | --- |
 | `xmas_menu.c` | Interactive menu of all the light modes |
 | `xmas_music.py` | Runs on the Mac and picks modes to match the music |
-| `christmas-tree-remote-urh` | Universal Radio Hacker analysis of the remote |
+| `christmas-tree-remote-urh` | Universal Radio Hacker analysis of the remote (incomplete) |
 
 ## Requirements
 
@@ -27,7 +28,7 @@ Disable 1-Wire if it is enabled (it uses GPIO4 by default), then:
 
 ```bash
 sudo apt install git build-essential
-git clone <your-repository-url> christmas-tree
+git clone https://github.com/estech321/christmas-tree-remote.git christmas-tree
 cd christmas-tree
 make
 sudo make install
@@ -49,7 +50,7 @@ sudo xmas_menu    # choose a number, or q to quit
 ## Mac setup
 
 ```bash
-git clone <your-repository-url> christmas-tree
+git clone https://github.com/estech321/christmas-tree-remote.git christmas-tree
 cd christmas-tree
 python3 -m venv .venv
 source .venv/bin/activate
@@ -71,7 +72,8 @@ BlackHole is a virtual audio device that lets the script hear what the Mac plays
 
 The Mac's volume keys don't work with a Multi-Output Device. Select the individual outputs and adjust their volume, then return to the Multi-Output Device.
 
-### SSH and sudo
+### Setting up passwordless startup
+*You can skip the following steps if you're willing to type the Pi's password yourself each time you run `xmas_music.py`*
 
 The script logs in to the Pi without typing a password:
 
@@ -138,7 +140,7 @@ rtl_433 -f 433.92M -R 0 -X 'n=xmas,m=OOK_PWM,s=400,l=1192,g=2000,r=15000,t=300,b
 ```
 
 Or assess the raw signals:
-```
+```bash
 rtl_433 -R 0 -A
 ```
 
@@ -173,3 +175,6 @@ It reads audio from BlackHole and compares recent loudness with the longer-term
 level to choose a calm, medium or lively mode. In `--beat` mode it watches for
 jumps in bass energy. Mode numbers are written over SSH to `xmas_menu`. After
 about 3 seconds of silence it turns the tree off.
+
+## AI usage
+This project was massively helped by Claude Sonnet 5.6 (on the Claude Free plan). I prompted everything, but all the code and lots of this `README` (but not this section) has been AI-generated. Claude also helped me figure out the remote codes using `rtl_433`. I have tested all the code but not in the production-style, streamlined-install format that Claude has supplied for this repo (the `makefile`, installing to the Raspberry Pi's bin folder, etc). If you run into issues, please raise an issue in Github and I will look into fixing it.
