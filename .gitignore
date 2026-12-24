@@ -1,0 +1,12 @@
+# compiled programs
+xmas_menu
+
+# Python
+__pycache__/
+.venv/
+
+# radio captures
+*.cu8
+
+# macOS
+.DS_Store
