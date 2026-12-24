@@ -2,7 +2,10 @@
 # Christmas Tree Remote - Sync Your Tree to Music
 
 Control 433 MHz Christmas tree lights from a Raspberry Pi, with no transmitter
-module, and make them react to music playing on a Mac.
+module, and make them react to music playing on a Mac. Great for Christmas parties! Adding an additional disco light and turning off the ordinary white house lights will vastly improve the vibe, and having the Christmas tree itself react to the music is sure to surprise your guests!
+
+## Tested hardware
+- Christmas tree with built-in lights whose remote has [FCC ID: 2AV4T-QY-M7](https://fccid.io/2AV4T-QY-M7)
 
 ## Contents
 
