@@ -7,6 +7,8 @@ module, and make them react to music playing on a Mac. Great for Christmas parti
 ## Tested hardware
 - Christmas tree with built-in lights whose remote has [FCC ID: 2AV4T-QY-M7](https://fccid.io/2AV4T-QY-M7)
 
+Other lights may work but haven't been tested.
+
 ## Contents
 
 | File | Purpose |
