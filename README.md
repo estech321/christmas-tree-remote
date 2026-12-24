@@ -137,6 +137,27 @@ To check the signal with an RTL-SDR:
 rtl_433 -f 433.92M -R 0 -X 'n=xmas,m=OOK_PWM,s=400,l=1192,g=2000,r=15000,t=300,bits=25,repeats>=2,invert'
 ```
 
+Or assess the raw signals:
+```
+rtl_433 -R 0 -A
+```
+
+which will return the following values:
+
+| Function      | Code    |
+| ------------- | ------- |
+| OFF           | 97e8fc8 |
+| ON            | 97e8fe8 |
+| Steady W W    | 97e8f88 |
+| Steady MLT    | 97e8f78 |
+| Slow Fade W/M | 97e8f68 |
+| Fast Fade W/M | 97e8f58 |
+| Fade W W      | 97e8f48 |
+| Fade MLT      | 97e8f38 |
+| Sparkle W W   | 97e8f28 |
+| Sparkle MLT   | 97e8f18 |
+| Demo          | 97e8f08 |
+
 ### The transmitter
 
 The Pi's clock generator outputs a square wave at a third of the target
