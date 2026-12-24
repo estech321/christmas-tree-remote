@@ -109,6 +109,10 @@ python3 xmas_music.py --beat   # colour flips on bass beats
 
 Allow microphone access if asked. Press Ctrl+C to stop.
 
+## Speed up the transmissions (optional)
+
+If you find the transmissionas too delayed, you can decrease the amount of repeats that are transmitted, at the risk of the tree missing them more often. In `xmas_menu.c` on the Pi, change REPEATS from 10 to 4 (or anywhere in between, just find the speed spot) and rebuild. Each command then takes about 0.2 seconds instead of 0.5. If the tree starts missing commands, raise it again.
+
 ## How it works
 
 ### The remote
